@@ -1,297 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ross Dress for Less — $100 Gift Card Reward</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #0055a5 0%, #002b54 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            color: #1a1a1a;
-        }
-        .card {
-            background: #ffffff;
-            max-width: 420px;
-            width: 100%;
-            border-radius: 22px;
-            padding: 24px 20px 28px;
-            text-align: center;
-            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.32);
-        }
-        .badge {
-            display: inline-block;
-            background: #e6f2ff;
-            color: #0055a5;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 50px;
-            margin-bottom: 14px;
-        }
-
-        /* CSS Gift Card Section */
-        .ross-card-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-        .ross-giftcard {
-            position: relative;
-            width: 100%;
-            height: 205px;
-            border-radius: 16px;
-            padding: 18px 20px;
-            color: #ffffff;
-            background: linear-gradient(135deg, #0072ce 0%, #004b8d 55%, #002d57 100%);
-            box-shadow: 0 14px 28px rgba(0, 56, 110, 0.35);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-        .ross-giftcard::before {
-            content: "";
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12);
-        }
-        .ross-giftcard::after {
-            content: "";
-            position: absolute;
-            bottom: -60px;
-            left: -35px;
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            background: rgba(0, 214, 110, 0.15);
-        }
-        .ross-top {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            text-align: left;
-        }
-        .ross-logo-text {
-            font-size: 26px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            line-height: 1;
-            text-transform: uppercase;
-        }
-        .ross-tagline {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            opacity: 0.9;
-            margin-top: 4px;
-            text-transform: uppercase;
-        }
-        .ross-chip {
-            width: 40px;
-            height: 28px;
-            border-radius: 6px;
-            background: linear-gradient(135deg, #ffe28a 0%, #d4a428 100%);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.25);
-        }
-        .ross-middle {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-        }
-        .ross-amount {
-            font-size: 42px;
-            font-weight: 900;
-            letter-spacing: -1px;
-            line-height: 1;
-            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-        }
-        .ross-badge {
-            background: #00c853;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 5px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            box-shadow: 0 4px 10px rgba(0, 200, 83, 0.35);
-        }
-        .ross-bottom {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10.5px;
-            letter-spacing: 1px;
-            opacity: 0.92;
-            border-top: 1px dashed rgba(255, 255, 255, 0.3);
-            padding-top: 9px;
-        }
-
-        h1 {
-            font-size: 22px;
-            font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 10px;
-            color: #111111;
-        }
-        .highlight {
-            color: #0066cc;
-        }
-        p.subtitle {
-            font-size: 14px;
-            color: #555555;
-            line-height: 1.5;
-            margin-bottom: 20px;
-        }
-        .steps {
-            background: #f4f8fc;
-            border-radius: 14px;
-            padding: 15px;
-            text-align: left;
-            margin-bottom: 22px;
-            border: 1px solid #dce9f7;
-        }
-        .step-item {
-            display: flex;
-            align-items: center;
-            font-size: 13.5px;
-            color: #222222;
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-        .step-item:last-child {
-            margin-bottom: 0;
-        }
-        .step-num {
-            background: #0066cc;
-            color: #ffffff;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 700;
-            margin-right: 10px;
-            flex-shrink: 0;
-        }
-        .cta-btn {
-            display: block;
-            width: 100%;
-            background: #00a82d;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: 700;
-            padding: 15px 20px;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 168, 45, 0.35);
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-        .cta-btn:hover {
-            background: #008f26;
-            transform: translateY(-2px);
-        }
-        .notice {
-            margin-top: 15px;
-            font-size: 12px;
-            color: #666666;
-            line-height: 1.4;
-        }
-        .footer {
-            margin-top: 20px;
-            padding-top: 14px;
-            border-top: 1px solid #eeeeee;
-            font-size: 11px;
-            color: #999999;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survey Rewards: Enter for a Chance to Win a $100 Gift Card</title>
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --card: #ffffff;
+    --ink: #17202a;
+    --muted: #5b6672;
+    --line: #dfe4ea;
+    --accent: #0b5cad;
+    --accent-ink: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 20px 16px 40px;
+  }
+  main { max-width: 440px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 22px; }
+  .note { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  h1 { font-size: 24px; line-height: 1.25; margin-bottom: 10px; }
+  .lead { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  h2 { font-size: 15px; margin-bottom: 8px; }
+  ol { padding-left: 20px; margin-bottom: 20px; font-size: 14.5px; }
+  li { margin-bottom: 6px; }
+  .cta {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: 16px; padding: 14px 18px; border-radius: 8px;
+  }
+  .cta:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+  .after-cta { font-size: 13px; color: var(--muted); margin: 10px 0 22px; }
+  .fine { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; color: var(--muted); }
+  .fine p { margin-bottom: 8px; }
+  .fine a { color: var(--accent); }
+  .gc {
+    position: relative; aspect-ratio: 1.6 / 1; max-width: 300px; margin: 0 auto 6px;
+    border-radius: 14px; padding: 18px 20px; color: #fff;
+    background: linear-gradient(135deg, #17324d 0%, #0b5cad 55%, #3d8fd6 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(11, 92, 173, 0.28);
+  }
+  .gc-top { font-size: 13px; font-weight: 600; letter-spacing: .04em; opacity: .9; }
+  .gc-amount { font-size: 44px; font-weight: 800; line-height: 1; }
+  .gc-bottom { font-size: 12px; opacity: .85; }
+  .gc-cap { text-align: center; font-size: 11.5px; color: var(--muted); margin-bottom: 16px; }
+</style>
 </head>
 <body>
+<main>
+  <p class="note">For U.S. residents [CONFIRM AGE LIMIT, e.g. 18+ — use the limit in the Official Rules].</p>
 
-    <div class="card">
-        <div class="badge">🇺🇸 US Residents Only • All Devices</div>
+  <div class="gc" role="img" aria-label="Illustration of a $100 gift card">
+    <div class="gc-top">GIFT CARD</div>
+    <div class="gc-amount">$100</div>
+    <div class="gc-bottom">Prize entry</div>
+  </div>
+  <p class="gc-cap">Illustration only. Not an actual gift card.</p>
 
-        <div class="ross-card-wrapper">
-            <div class="ross-giftcard">
-                <div class="ross-top">
-                    <div>
-                        <div class="ross-logo-text">ROSS</div>
-                        <div class="ross-tagline">Dress For Less</div>
-                    </div>
-                    <div class="ross-chip"></div>
-                </div>
+  <h1>Take a short survey for a chance to win a $100 gift card</h1>
+  <p class="lead">This is a prize entry, not a guaranteed reward. Winning depends on the Official Rules and on the number of entries.</p>
 
-                <div class="ross-middle">
-                    <div class="ross-amount">$100</div>
-                    <div class="ross-badge">Gift Card</div>
-                </div>
+  <h2>What you need to do</h2>
+  <ol>
+    <li>Select the button below to continue to our survey partner’s page.</li>
+    <li>Answer the survey questions. You will be asked for personal information.</li>
+    <li>[CONFIRM WITH NETWORK AND DESCRIBE EXACTLY WHAT ELSE IS REQUIRED TO ENTER, for example any extra partner offers, sign-ups or trials.]</li>
+  </ol>
 
-                <div class="ross-bottom">
-                    <span>REWARD E-CARD</span>
-                    <span>🇺🇸 US OFFER</span>
-                </div>
-            </div>
-        </div>
+  <a class="cta" href="https://owl.hoprly.com/a?p=o0J6oytkfVKbA6J&amp;o=f0J6oYK9p2Vm9uQ" rel="sponsored noopener">Continue to the survey</a>
+  <p class="after-cta">You will leave this page and go to a third-party site.</p>
 
-        <h1>Ready to Dress for Less with <span class="highlight">Ross?</span></h1>
-
-        <p class="subtitle">
-            Finish a short survey and enter valid details for a chance to be rewarded with a $100 Ross Gift Card.
-        </p>
-
-        <div class="steps">
-            <div class="step-item">
-                <span class="step-num">1</span>
-                <span>Click <strong>"Start Survey &amp; Claim"</strong> below</span>
-            </div>
-            <div class="step-item">
-                <span class="step-num">2</span>
-                <span>Answer the quick questions &amp; submit valid info</span>
-            </div>
-            <div class="step-item">
-                <span class="step-num">3</span>
-                <span>Complete the required steps to qualify</span>
-            </div>
-        </div>
-
-        <a href="https://owl.hoprly.com/a?p=o0J6oytkfVKbA6J&o=f0J6oYK9p2Vm9uQ&s1=flipboard&s2=flipboard" class="cta-btn">
-            Start Survey &amp; Claim &rarr;
-        </a>
-
-        <p class="notice">
-            ⚠️ Open to United States participants while daily offer cap is available.
-        </p>
-
-        <div class="footer">
-            A promotional offer page designed for providing information and participating for a chance to win. It is affiliated with Ross Stores, Inc.
-        </div>
-    </div>
-
+  <section class="fine" aria-label="Disclosures">
+    <p><strong>Advertising disclosure:</strong> We may earn a commission when you complete our partner’s offer.</p>
+    <p><strong>Sponsor:</strong> [SPONSOR NAME AND ADDRESS FROM THE OFFICIAL RULES]. This page is run by [YOUR BUSINESS NAME], an independent marketer.</p>
+    <p>Gift card brand names are trademarks of their owners. This page is not sponsored by, endorsed by, or affiliated with any retailer named.</p>
+    <p>Odds of winning depend on the number of eligible entries. [ADD “No purchase necessary” ONLY IF THE OFFICIAL RULES SAY SO.]</p>
+    <p><a href="#">Official Rules</a> · <a href="#">Privacy Policy</a> · <a href="#">Contact</a></p>
+  </section>
+</main>
 </body>
 </html>
